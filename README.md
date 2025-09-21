@@ -19,5 +19,5 @@ All implementations include comprehensive test suites to verify the statistical 
 ## Usage
 ```bash
 cd Studio4
-pytest test_bootstap.py
+pytest test_bootstrap.py
 ```
