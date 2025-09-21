@@ -103,16 +103,19 @@ def bootstrap_sample(X, y, compute_stat, n_bootstrap=1000):
     # Loop to calculate statistic
     for i in range(n_bootstrap):
         while True:
-            idx = np.random.choice(n, size=n, replace=True)
             try:
-                boost_stat[i] = compute_stat(X[idx, ], y[idx])
+                # Resample X and y independently
+                idx_X = np.random.choice(n, size=n, replace=True)
+                idx_y = np.random.choice(n, size=n, replace=True)
+
+                boost_stat[i] = compute_stat(X[idx_X, :], y[idx_y])
                 break  # success, exit while loop
             except np.linalg.LinAlgError:
                 # retry with a new sample
                 continue
-        boost_stat[i] = compute_stat(X[idx, ], y[idx])
-    
+
     return boost_stat
+
 
 def bootstrap_ci(bootstrap_stats, alpha=0.05):
     """
